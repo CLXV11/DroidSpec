@@ -1,10 +1,13 @@
 package com.droidspec.navigation
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -47,6 +50,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberDrawerState
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -204,34 +208,41 @@ fun AppNavHost(container: AppContainer, factory: AppViewModelFactory) {
                 drawerState = drawerState,
                 drawerContent = {
                     ModalDrawerSheet {
-                        Spacer(Modifier.height(16.dp))
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(horizontal = 16.dp)
+                        Column(
+                            modifier = Modifier
+                                .fillMaxHeight()
+                                .verticalScroll(rememberScrollState())
                         ) {
-                            Image(
-                                painter = painterResource(com.droidspec.R.mipmap.ic_launcher),
-                                contentDescription = null,
-                                modifier = Modifier.size(44.dp)
-                            )
-                            Spacer(Modifier.width(12.dp))
-                            Text(
-                                text = stringResource(R.string.app_name),
-                                style = MaterialTheme.typography.titleLarge
-                            )
-                        }
-                        Spacer(Modifier.height(12.dp))
-                        allItems.forEach { item ->
-                            NavigationDrawerItem(
-                                label = { Text(stringResource(item.labelRes)) },
-                                selected = currentRoute == item.route,
-                                icon = { Icon(item.icon, contentDescription = null) },
-                                onClick = {
-                                    scope.launch { drawerState.close() }
-                                    nav.navigateTop(item.route)
-                                },
-                                modifier = Modifier.padding(horizontal = 12.dp)
-                            )
+                            Spacer(Modifier.height(16.dp))
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.padding(horizontal = 16.dp)
+                            ) {
+                                Image(
+                                    painter = painterResource(com.droidspec.R.mipmap.ic_launcher),
+                                    contentDescription = null,
+                                    modifier = Modifier.size(44.dp)
+                                )
+                                Spacer(Modifier.width(12.dp))
+                                Text(
+                                    text = stringResource(R.string.app_name),
+                                    style = MaterialTheme.typography.titleLarge
+                                )
+                            }
+                            Spacer(Modifier.height(12.dp))
+                            allItems.forEach { item ->
+                                NavigationDrawerItem(
+                                    label = { Text(stringResource(item.labelRes)) },
+                                    selected = currentRoute == item.route,
+                                    icon = { Icon(item.icon, contentDescription = null) },
+                                    onClick = {
+                                        scope.launch { drawerState.close() }
+                                        nav.navigateTop(item.route)
+                                    },
+                                    modifier = Modifier.padding(horizontal = 12.dp)
+                                )
+                            }
+                            Spacer(Modifier.height(12.dp))
                         }
                     }
                 }
