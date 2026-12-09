@@ -7,8 +7,8 @@
 Offline-first device intelligence — every number straight from the Android SDK, nothing invented.
 
 [![Build](https://img.shields.io/github/actions/workflow/status/CLXV11/DroidSpec/build.yml?branch=main&label=Build&logo=github)](https://github.com/CLXV11/DroidSpec/actions)
-[![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
-[![Compose](https://img.shields.io/badge/Jetpack%20Compose-BOM%202024.06-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
+[![Kotlin](https://img.shields.io/badge/Kotlin-2.2.10-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org)
+[![Compose](https://img.shields.io/badge/Jetpack%20Compose-BOM%202024.06.00-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
 [![API](https://img.shields.io/badge/API-24%2B-brightgreen?logo=android)](https://developer.android.com)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue)](LICENSE)
 [![Offline](https://img.shields.io/badge/Network-Not%20Required-success)]()
